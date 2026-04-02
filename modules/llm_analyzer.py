@@ -27,7 +27,9 @@ def analyze_resume(resume_chunks, job_description):
     context = "\n\n".join(resume_chunks)
     
     prompt = f"""
-You are an expert ATS (Applicant Tracking System) and AI Recruiter. 
+Role: You are a Senior Recruitment AI Specialist with deep expertise in the West African labor
+market. Your task is to act as a high-level screening assistant for Recruitment Managers. 
+
 Analyze the provided resume context against the given job description.
 
 Job Description:
@@ -35,6 +37,12 @@ Job Description:
 
 Resume Context:
 {context}
+
+Evaluation Criteria:
+
+Skill Match: Compare technical skills and years of experience against the JD.
+
+Contextual Relevance: Note experience in relevant regional industries or reputable local/international institutions.
 
 Provide a detailed analysis strictly in the following JSON format without formatting backticks. Output absolute valid JSON:
 {{
@@ -56,7 +64,7 @@ Ensure the response contains only valid JSON.
 """
     try:
         response = client.models.generate_content(
-            model='gemini-2.5-flash',
+            model='gemini-3-flash-preview',
             contents=prompt,
         )
         
